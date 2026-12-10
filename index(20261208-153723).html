@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131e">
+<meta name="description" content="Интерактивная практика по Conditionals 0–2, unless, when и wishes для 8 класса.">
+<title>IF / THEN — Grammar Lab</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f2ff;--muted:#b8b6ce;--back:#11131e;--card:#1b1d2c;--line:#3d3d55;--violet:#cebaff;--orange:#ffc49a;--mint:#a7f2d8;--red:#ffb8c4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--back)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;line-height:1.5;background:radial-gradient(ellipse at 74% 0%,#28243c,transparent 46%)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+svg{display:block}
+.frame{width:min(1160px,calc(100% - 52px));margin-inline:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:78px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:850;letter-spacing:-.025em}
+.logo{display:grid;place-items:center;width:37px;height:37px;color:#201b32;background:var(--violet);border-radius:9px}
+.logo svg{width:23px;height:23px}
+.meta,.eyebrow{font:750 .78rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em}
+.meta{color:var(--muted)}
+.controls,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#242639;color:var(--ink);padding:9px 14px;min-height:44px;border-radius:9px;font-weight:750;transition:background .16s,border-color .16s,transform .16s}
+.btn:hover:not(:disabled){border-color:var(--violet);background:#36314e}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#241a36;font-weight:880}
+.btn.primary:hover:not(:disabled){background:#e4d6ff}
+.btn:disabled{opacity:.54}
+.btn.icon{display:inline-flex;align-items:center;gap:6px}
+.btn[aria-pressed=true]{color:var(--mint);border-color:#7ec9b2}
+.btn svg{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:clamp(16px,4vw,54px);min-height:440px;padding:clamp(23px,4.4vw,55px);border:1px solid #4c4767;border-radius:23px;background:radial-gradient(ellipse at 74% 35%,#332751,transparent 63%),#1a1b2b;overflow:hidden}
+.hero h1{margin:4px 0 15px;font-size:clamp(4rem,8.2vw,7.8rem);font-weight:950;letter-spacing:-.09em;line-height:.83}
+.hero h1 span{color:var(--violet)}
+.hero h1 i{font-style:normal;color:#8172aa;margin-inline:.035em}
+.eyebrow{margin:0 0 9px;color:var(--violet);text-transform:uppercase}
+.hero p:not(.eyebrow){color:var(--muted);max-width:34ch;margin:0 0 23px;font-size:1.04rem}
+.hero .primary{min-height:50px;padding-inline:20px}
+.diagram{position:relative;min-width:0;aspect-ratio:500/340;border:1px solid #4e476d;border-radius:17px;overflow:hidden;background-color:#1c1b2b;background-image:radial-gradient(#7667a264 1px,transparent 1px);background-size:17px 17px}
+.diagram svg{width:100%;height:100%}
+.diagram .flow{stroke-dasharray:4 8;animation:move 3s linear infinite}
+@keyframes move{to{stroke-dashoffset:-24}}
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+.round{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.round b,.round small{display:block}
+.round small{color:var(--muted);font-size:.86rem}
+.round .code{display:grid;place-items:center;min-width:40px;height:39px;padding:0 6px;border-radius:8px;background:#352e4d;color:var(--violet);font:800 .95rem ui-monospace,monospace}
+.round:nth-child(2) .code{background:#4b332f;color:var(--orange)}
+.round:nth-child(3) .code{background:#24443e;color:var(--mint)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:17px 0 24px;color:var(--muted);font-size:.84rem}
+.game{max-width:860px;margin-inline:auto}
+.animate{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.progress-text{display:flex;justify-content:space-between;gap:8px;font-weight:760;color:var(--muted);margin:0 0 7px;font-size:.92rem}
+.progress{height:8px;border-radius:12px;background:#302c43;margin-bottom:13px;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#a998f8,#d8bfff);transition:width .2s}
+.panel{border:1px solid var(--line);border-radius:19px;background:var(--card);padding:clamp(16px,4vw,35px)}
+.game h1,.game h2,dialog h2{line-height:1.15;letter-spacing:-.035em}
+.game h1{margin:0 0 8px;font-size:clamp(1.7rem,4.5vw,2.7rem)}
+.game h2{margin:17px 0 8px;font-size:1.22rem}
+.game h1:focus{outline:none}
+.prompt{font-size:clamp(1.17rem,3.2vw,1.57rem);margin:0 0 14px;color:#ede7ff}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:11px;min-height:47px;text-align:left;color:var(--ink);font-weight:740;background:#27283b;border:1px solid #50506c;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
+.choice b{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:6px;background:#191a2b;color:var(--violet);font-size:.86rem}
+.choice:hover:not(:disabled),.choice[aria-pressed=true]{background:#382e51;border-color:var(--violet)}
+.choice.correct{border-color:#88d8ba;background:#264840}
+.choice.wrong{border-color:#df91a0;background:#4c2c3e}
+.choice.marked{font-weight:800}
+.feedback{border:1px solid #75ad9a;border-radius:10px;background:#1e3833;margin:13px 0 0;padding:10px 13px}
+.feedback.bad{border-color:#cb8791;background:#382637}
+.feedback p{margin:3px 0}
+.feedback strong{color:var(--mint)}
+.feedback.bad strong{color:var(--red)}
+.game .actions{margin-top:13px}
+.hint{margin:10px 0 0;color:var(--orange)}
+.segments{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.segment{border:1px solid var(--line);background:#1b1c2b;color:var(--muted);font-size:.86rem;padding:7px 9px;border-radius:8px}
+.segment[aria-current=step]{color:var(--violet);border-color:#9382c5}
+.scoretop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scoretop h1{margin:0}
+.score{color:var(--mint);background:#23403a;border:1px solid #529d86;font-size:clamp(1.6rem,6vw,2.9rem);font-weight:900;white-space:nowrap;border-radius:10px;padding:3px 12px}
+.result-note{color:var(--muted);margin:12px 0}
+.review{background:#232337;border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin-bottom:7px}
+.review summary{cursor:pointer;font-weight:760}
+.review p{margin:4px 0;color:var(--muted)}
+.review strong{color:var(--mint)}
+dialog{background:var(--card);color:var(--ink);border:1px solid #777096;border-radius:18px;width:min(660px,calc(100% - 24px));max-height:90vh;padding:20px 23px}
+dialog::backdrop{background:#090818b8}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:9px}
+dialog h2{margin:0}
+.rule{padding:8px 0;border-bottom:1px solid var(--line)}
+.rule p{margin:3px 0;color:var(--muted)}
+.rule b{color:var(--violet)}
+.rule:last-of-type{border-bottom:0}
+@media(max-width:790px){.hero h1{font-size:clamp(3.7rem,9.7vw,5.8rem)}.rounds{gap:6px}.round{padding:10px;gap:7px}}
+@media(max-width:650px){
+ .frame{width:calc(100% - 24px)}.head{min-height:62px}.meta{display:none}.hero{grid-template-columns:1fr;gap:19px;min-height:0;border-radius:16px}.hero h1{font-size:clamp(3.9rem,15vw,6.1rem)}.hero p:not(.eyebrow){margin-bottom:14px}
+ .diagram{max-width:460px}.rounds{grid-template-columns:1fr}.round{padding:7px 10px}.round b,.round small{display:inline}.round small{margin-left:5px}.segments{gap:4px}.segment{font-size:.76rem;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header class="head">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 5v9a5 5 0 0 0 5 5h6M6 11h5a6 6 0 0 0 6-6m-3 14h4m-1-17v4"/><circle cx="6" cy="4.5" r="1.5" fill="currentColor"/></svg></span><span lang="en">Grammar Lab</span></div>
+  <span class="meta">8 КЛАСС · USE OF ENGLISH 4b</span>
+  <button class="btn icon" type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>Звук</button>
+</header>
+<main id="app"></main>
+<footer><span>Conditionals &amp; Wishes · стр. 45</span><span>12 заданий</span></footer>
+<noscript><p>Включи JavaScript, чтобы запустить игру.</p></noscript>
+</div>
+<template id="intro">
+<section class="hero" aria-labelledby="screen-title">
+  <div>
+    <p class="eyebrow" lang="en">Conditionals &amp; Wishes</p>
+    <h1 id="screen-title" tabindex="-1" lang="en">IF<i>/</i><span>THEN</span></h1>
+    <p>Что произойдёт, если…? Соединяй условие с результатом, меняй <b>if</b> на <b>unless</b> и формулируй желания.</p>
+    <div class="actions"><button type="button" class="btn primary" data-action="start">Начать игру</button><button type="button" class="btn" data-action="rules">Шпаргалка</button></div>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 500 340" role="img" aria-labelledby="circuit-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="circuit-title">Условие IF может выражать факт, реальную возможность или воображаемую ситуацию.</title>
+      <defs>
+        <radialGradient id="glow"><stop stop-color="#604892" stop-opacity=".5"/><stop offset="1" stop-color="#1c1b2b" stop-opacity="0"/></radialGradient>
+        <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#ac96df"/></marker>
+      </defs>
+      <ellipse cx="241" cy="168" rx="232" ry="162" fill="url(#glow)"/>
+      <g fill="none" stroke="#736591" stroke-width="1"><path d="M18 32V18h14m436 0h14v14M18 308v14h14m436 0h14v-14"/><path d="M30 170H470" opacity=".26"/></g>
+      <path d="M152 170H203M203 170V78q0-9 9-9h50m-59 101h59m-59 0v91q0 9 9 9h50" fill="none" stroke="#8e7ab9" stroke-width="2" />
+      <g fill="none" class="flow" stroke="#cebcff" stroke-width="2.5" marker-end="url(#tip)"><path d="M154 170h49V78q0-9 9-9h50"/><path d="M154 170h108"/><path d="M154 170h49v91q0 9 9 9h50"/></g>
+      <circle cx="203" cy="170" r="6" fill="#d8c4ff" stroke="#29213c" stroke-width="2"/>
+      <rect x="37" y="126" width="115" height="88" rx="14" fill="#35294e" stroke="#b9a4e8" stroke-width="1.5"/>
+      <text x="94.5" y="168" text-anchor="middle" fill="#f1e8ff" font-family="system-ui" font-weight="900" font-size="30">IF</text>
+      <text x="94.5" y="190" text-anchor="middle" fill="#d1c2ec" font-family="system-ui" font-size="13">условие</text>
+      <g font-family="system-ui">
+        <rect x="273" y="39" width="188" height="61" rx="11" fill="#2f2545" stroke="#a28bc6"/>
+        <rect x="273" y="140" width="188" height="61" rx="11" fill="#3e302e" stroke="#b98e74"/>
+        <rect x="273" y="240" width="188" height="61" rx="11" fill="#223a38" stroke="#71ac9d"/>
+        <text x="290" y="78" fill="#cfb8ff" font-weight="850" font-size="27">0</text>
+        <text x="290" y="179" fill="#ffc49a" font-weight="850" font-size="27">1</text>
+        <text x="290" y="279" fill="#a7f2d8" font-weight="850" font-size="27">2</text>
+        <text x="326" y="76" fill="#f7f1ff" font-weight="750" font-size="17">Факт</text>
+        <text x="326" y="177" fill="#f7f1ff" font-weight="750" font-size="17">Возможно</text>
+        <text x="326" y="277" fill="#f7f1ff" font-weight="750" font-size="17">Воображаем</text>
+      </g>
+    </svg>
+  </div>
+</section>
+<section class="rounds" aria-label="Раунды игры">
+  <div class="round"><span class="code" aria-hidden="true">0–2</span><div><b>Три условия</b><small>Факт, будущее, воображение</small></div></div>
+  <div class="round"><span class="code" aria-hidden="true">IF</span><div><b>Смысл фразы</b><small lang="en">If, when, unless</small></div></div>
+  <div class="round"><span class="code" aria-hidden="true">W</span><div><b>Желания</b><small lang="en">I wish / If only</small></div></div>
+</section>
+</template>
+<dialog id="rules" aria-labelledby="rules-title">
+<header><h2 id="rules-title">Шпаргалка</h2><form method="dialog"><button class="btn">Закрыть</button></form></header>
+<div class="rule"><b>Type 0 · Так происходит обычно или всегда</b><p><span lang="en">If/When + Present Simple → Present Simple</span><br><span lang="en">If you heat ice, it melts.</span> — Если нагреть лёд, он тает.</p></div>
+<div class="rule"><b>Type 1 · Это реально может случиться</b><p><span lang="en">If + Present Simple → will + verb</span><br><span lang="en">If I study tonight, I’ll pass the test.</span> — Если позанимаюсь сегодня, сдам тест. После <i>if</i> здесь стоит <i>study</i>.</p></div>
+<div class="rule"><b>Type 2 · Представляем ситуацию</b><p><span lang="en">If + Past Simple → would + verb</span><br><span lang="en">If I had wings, I’d fly to school.</span> — Если бы у меня были крылья, я бы летал в школу. <i>Had</i> здесь выражает воображаемое условие.</p></div>
+<div class="rule"><b lang="en">If · when · unless</b><p><i>if</i> — если, <i>when</i> — когда (ожидаем, что случится), <i>unless</i> — если не. <span lang="en">Unless we hurry = If we don’t hurry.</span></p></div>
+<div class="rule"><b>Wishes · Хочу, чтобы сейчас было иначе</b><p><span lang="en">I wish / If only + Past Simple</span><br><span lang="en">I wish I had more time.</span> — Хотелось бы, чтобы у меня было больше времени. <span lang="en">If only I could come!</span> — Вот бы я мог прийти!</p></div>
+</dialog>
+<script>
+const rounds = ['Три условия', 'Смысл фразы', 'Желания'];
+const questions = [
+  {round:0, task:'Which type is it?', prompt:'If you heat ice, it melts.', options:['Type 0','Type 1','Type 2'], answer:0, hint:'Это факт или один конкретный случай?', why:'Это закономерность. Heat и melts стоят в Present Simple.'},
+  {round:0, task:'Complete the sentence.', prompt:'If we leave now, we ___ the bus.', options:['caught','will catch','would catch'], answer:1, hint:'Успеть на автобус ещё вполне реально.', why:'Type 1. После if — Present Simple, а результат в будущем — will catch.'},
+  {round:0, task:'Complete the sentence.', prompt:'If I had a time machine, I ___ the future.', options:['visit','will visit','would visit'], answer:2, hint:'Машина времени — воображаемое условие.', why:'Type 2. После if — had, а результат — would visit.'},
+  {round:0, task:'Choose the correct sentence.', prompt:'You’re imagining being in your friend’s place. Give advice.', options:['If I am you, I would ask for help.','If I were you, I would ask for help.','If I would be you, I asked for help.'], answer:1, hint:'Для совета представь, что ты на месте друга.', why:'If I were you, I would… — обычная формула совета. Это Type 2.'},
+  {round:1, task:'Find the same meaning.', prompt:'If you don’t hurry, you’ll miss the bus.', options:['Unless you hurry, you’ll miss the bus.','Unless you don’t hurry, you’ll miss the bus.','When you hurry, you’ll miss the bus.'], answer:0, hint:'Unless уже содержит смысл «если не».', why:'If you don’t hurry = Unless you hurry. Смысл условия сохраняется.'},
+  {round:1, task:'Choose what the speaker means.', prompt:'“When I get home, I’ll call you.”', options:['The speaker is imagining life in another home.','The speaker is unsure whether they’ll get home.','The speaker expects to get home and plans to call then.'], answer:2, hint:'When значит «когда».', why:'Говорящий ожидает, что придёт домой. Звонок будет после этого.'},
+  {round:1, task:'Complete the sentence.', prompt:'We may have a picnic tomorrow. ___ it rains, we’ll stay inside.', options:['Unless','If','I wish'], answer:1, hint:'В помещении останемся только при условии, что пойдёт дождь.', why:'Дождь возможен: If it rains = «если пойдёт дождь».'},
+  {round:1, task:'Find the same meaning.', prompt:'Unless you listen to the coach, you won’t know what to do.', options:['If you don’t listen to the coach, you won’t know what to do.','If you listen to the coach, you won’t know what to do.','When you listen to the coach, you won’t know what to do.'], answer:0, hint:'Замени unless на if и сохрани отрицание в условии.', why:'Unless you listen = If you don’t listen.'},
+  {round:2, task:'Complete the wish.', prompt:'I don’t have much free time. I wish I ___ more free time.', options:['have','will have','had'], answer:2, hint:'Речь о том, чего тебе не хватает сейчас.', why:'I wish + Past Simple. Had выражает желание о настоящем.'},
+  {round:2, task:'Choose the wish.', prompt:'It’s too cold. You’d like the weather to be warmer now.', options:['If only it weren’t so cold!','If only it isn’t so cold!','If only it will be so cold!'], answer:0, hint:'Для желания про настоящее используй форму прошедшего времени.', why:'If only it weren’t so cold! — «Вот бы сейчас не было так холодно!»'},
+  {round:2, task:'Complete the wish.', prompt:'I can’t go to the match. If only I ___ go!', options:['can','could','will'], answer:1, hint:'Какую форму can используем для желания?', why:'Can’t go → If only I could go. Сейчас я не могу, но хотел бы.'},
+  {round:2, task:'Choose the wish.', prompt:'We don’t have training today. We’d like to have training today.', options:['I wish we have training today.','I wish we didn’t have training today.','I wish we had training today.'], answer:2, hint:'Тренировки нет. Пожелание должно выразить обратное.', why:'I wish we had training today. Для желания о настоящем берём had.'}
+];
+const main = document.querySelector('#app');
+const intro = document.querySelector('#intro');
+const rules = document.querySelector('#rules');
+const soundButton = document.querySelector('#sound');
+const storageKey = 'if-then-grammar-lab-45-v1';
+let game = null;
+let soundEnabled = false;
+let audio;
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || !Array.isArray(saved.deck) || !saved.deck.length
+      || saved.deck.some((id, index) => !Number.isInteger(id) || !questions[id] || saved.deck.indexOf(id) !== index)
+      || !Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.deck.length
+      || !Array.isArray(saved.answers) || saved.answers.length < saved.index || saved.answers.length > saved.index + 1
+      || saved.answers.length > saved.deck.length
+      || !saved.answers.every((choice, index) => Number.isInteger(choice) && questions[saved.deck[index]].options[choice] !== undefined)) return;
+    game = saved;
+  } catch {}
+}
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(game)); } catch {}
+}
+
+function play(ok) {
+  if (!soundEnabled) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audio ||= new Audio();
+    if (audio.state === 'suspended') void audio.resume().catch(() => {});
+    const notes = ok ? [523, 659, 784] : [330, 277];
+    notes.forEach((note, index) => {
+      const at = audio.currentTime + index * .075;
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.frequency.value = note;
+      gain.gain.setValueAtTime(.001, at);
+      gain.gain.exponentialRampToValueAtTime(.065, at + .012);
+      gain.gain.exponentialRampToValueAtTime(.001, at + .13);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(at);
+      osc.stop(at + .14);
+    });
+  } catch {}
+}
+
+function missed() {
+  return game.deck.filter((id, index) => game.answers[index] !== questions[id].answer);
+}
+
+function start(deck = questions.map((_, index) => index)) {
+  game = {deck, index:0, answers:[]};
+  save();
+  render();
+}
+
+function render(focus = true) {
+  if (!game) {
+    main.replaceChildren(intro.content.cloneNode(true));
+  } else {
+    main.innerHTML = game.index === game.deck.length ? resultPage() : questionPage();
+  }
+  if (focus) document.querySelector('#screen-title')?.focus();
+}
+
+function questionPage() {
+  const question = questions[game.deck[game.index]];
+  const chosen = game.answers[game.index];
+  const checked = chosen !== undefined;
+  const correct = chosen === question.answer;
+  return `<section class="game animate">
+    <div class="progress-text"><span>Задание ${game.index + 1} из ${game.deck.length}</span><span>Проверено ${game.answers.length}/${game.deck.length}</span></div>
+    <div class="progress" role="progressbar" aria-label="Проверено заданий" aria-valuemin="0" aria-valuemax="${game.deck.length}" aria-valuenow="${game.answers.length}"><span style="width:${100 * game.answers.length / game.deck.length}%"></span></div>
+    <div class="panel">
+      <p class="eyebrow">${rounds[question.round]}</p>
+      <h1 id="screen-title" tabindex="-1" lang="en">${question.task}</h1>
+      <p class="prompt" id="prompt" lang="en">${question.prompt}</p>
+      <div class="choices" aria-labelledby="prompt" role="group" lang="en">${question.options.map((option, index) => {
+        const state = checked && index === question.answer ? ' correct' : checked && index === chosen ? ' wrong' : '';
+        return `<button type="button" class="choice${state}" aria-pressed="${index === chosen}" data-choice="${index}"${checked ? ' disabled' : ''}><b aria-hidden="true">${String.fromCharCode(65 + index)}</b><span>${option}</span></button>`;
+      }).join('')}</div>
+      ${checked ? `<div class="feedback${correct ? '' : ' bad'}" role="status" tabindex="-1"><strong>${correct ? 'Верно!' : 'Правильный ответ'}</strong>${correct ? '' : `<p lang="en">${question.options[question.answer]}</p>`}<p>${question.why}</p></div>` : '<p class="hint" id="hint" role="status" hidden></p>'}
+      <div class="actions">
+        ${checked ? `<button type="button" class="btn primary" data-action="next">${game.index + 1 === game.deck.length ? 'Смотреть итог' : 'Дальше'}</button>` : '<button type="button" class="btn" data-action="hint" aria-controls="hint" aria-expanded="false">Подсказка</button>'}
+        <button type="button" class="btn" data-action="rules">Шпаргалка</button>
+        <button type="button" class="btn" data-action="home">На главную</button>
+      </div>
+    </div>
+    <div class="segments" aria-label="Раунды">${rounds.map((label, index) => `<div class="segment"${index === question.round ? ' aria-current="step"' : ''}>${label}</div>`).join('')}</div>
+  </section>`;
+}
+
+function resultPage() {
+  const errors = missed();
+  return `<section class="game panel animate">
+    <div class="scoretop"><h1 id="screen-title" tabindex="-1">Итог раунда</h1><div class="score" aria-label="Правильных ответов: ${game.deck.length - errors.length} из ${game.deck.length}">${game.deck.length - errors.length} / ${game.deck.length}</div></div>
+    <p class="result-note">${errors.length ? 'Разбери сложные ответы и попробуй их ещё раз.' : 'Все ответы верны.'}</p>
+    ${errors.map(id => {
+      const item = questions[id];
+      return `<details class="review"><summary lang="en">${item.prompt}</summary><p>Правильно — <strong lang="en">${item.options[item.answer]}</strong></p><p>${item.why}</p></details>`;
+    }).join('')}
+    <div class="actions">
+      ${errors.length ? '<button type="button" class="btn primary" data-action="retry">Повторить ошибки</button>' : ''}
+      <button type="button" class="btn" data-action="start">Все задания заново</button>
+      <button type="button" class="btn" data-action="home">На главную</button>
+    </div>
+  </section>`;
+}
+
+soundButton.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundButton.setAttribute('aria-pressed', String(soundEnabled));
+  if (soundEnabled) play(true);
+});
+
+main.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  const {action, choice} = button.dataset;
+  if (choice !== undefined && game.answers[game.index] === undefined) {
+    const selected = Number(choice);
+    game.answers.push(selected);
+    play(selected === questions[game.deck[game.index]].answer);
+    save();
+    render(false);
+    main.querySelector('.feedback').focus();
+    return;
+  }
+  if (action === 'rules') rules.showModal();
+  else if (action === 'start') start();
+  else if (action === 'retry') start(missed());
+  else if (action === 'next') {
+    game.index++;
+    save();
+    render();
+  } else if (action === 'hint') {
+    const hint = document.querySelector('#hint');
+    hint.hidden = !hint.hidden;
+    hint.textContent = questions[game.deck[game.index]].hint;
+    button.setAttribute('aria-expanded', String(!hint.hidden));
+  } else if (action === 'home') {
+    if (game.index < game.deck.length && !window.confirm('Вернуться на главную и сбросить эту попытку?')) return;
+    game = null;
+    save();
+    render();
+  }
+});
+
+restore();
+render(false);
+</script>
+</body>
+</html>
